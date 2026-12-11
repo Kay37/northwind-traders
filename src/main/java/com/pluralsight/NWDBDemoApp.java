@@ -1,18 +1,21 @@
 package com.pluralsight;
 
-import org.apache.commons.dbcp2.BasicDataSource;
-import javax.sound.midi.Soundbank;
-import java.sql.*;
-import java.util.Scanner;
+import com.pluralsight.dbmanager.DatabaseQueries;
+
+import java.util.List;
 
 public class NWDBDemoApp {
 
     public static void main(String[] args) {
 
-        BasicDataSource dataSource = new BasicDataSource();
-        dataSource.setUrl("jdbc:mysql://localhost:3306/northwind");
-
-
+        setupDb();
     }
 
+    public static void setupDb() {
+
+        List<String> productNames = DatabaseQueries.getAllProductNames();
+
+        productNames.forEach(System.out::println);
+
+    }
 }
