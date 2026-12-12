@@ -1,16 +1,19 @@
 package com.pluralsight.dbmanager;
 
+import com.pluralsight.models.Product;
+
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.util.ArrayList;
+import java.util.List;
 
 public class DatabaseQueries {
 
-    public static ArrayList<String> getAllProductNames() {
+    public static List<String> getAllProductNames() {
 
-        ArrayList<String> productNames = new ArrayList<>();
+        List<String> productNames = new ArrayList<>();
         String sql = """
                 SELECT
                     ProductName
@@ -18,7 +21,6 @@ public class DatabaseQueries {
                     products
                 """;
         try (
-
                 Connection connection = ConnectionBuilder.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql);
                 ResultSet resultSet = statement.executeQuery();
@@ -30,6 +32,34 @@ public class DatabaseQueries {
             System.out.println("Could not load product names" + e.getMessage());
         }
         return productNames;
+    }
+
+    public static List<Product> getProducts() {
+
+        List<Product> products = new ArrayList<>();
+        String sql = """
+                SELECT
+                    ProductID
+                   ,ProductName
+                   ,UnitPrice
+                   ,UnitsInStock
+                FROM
+                    products
+                """;
+        try (
+                Connection connection = ConnectionBuilder.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet resultSet = statement.executeQuery();
+                ) {
+            while (resultSet.next()) {
+                products.add(new Product(
+                        resultSet.getInt("ProductID"), resultSet.getString("ProductName"),
+                        resultSet.getBigDecimal("UnitPrice"), resultSet.getInt("UnitsInStock")));
+            }
+        } catch (SQLException e) {
+            System.out.println("Could not load products" + e.getMessage());
+        }
+        return products;
     }
 
 }
