@@ -34,7 +34,7 @@ public class UserInterface {
                     3) Display All Categories
                     0) Exit the thang
                     
-                    Choice:""", 0, 2);
+                    Choice:""", 0, 3);
             switch (userChoice) {
                 case 1:
                     displayAllProducts();
@@ -46,6 +46,7 @@ public class UserInterface {
                     break;
                 case 3:
                     displayAllCategories();
+                    break;
                 case 0:
                     System.out.println("Thang exited");
                     System.exit(0);
@@ -80,9 +81,4 @@ public class UserInterface {
         categories.forEach(category -> System.out.println(category));
 
     }
-
-    public void getProductsByCategory(int categoryID) {
-
-    }
-
 }

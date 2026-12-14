@@ -122,4 +122,19 @@ public class DatabaseQueries {
         return categories;
     }
 
+    public static List<Product> getProductsByCategory(int categoryID) {
+        List<Product> productsByCategory = new ArrayList<>();
+        String sql = """
+                                SELECT
+                                    ProductID
+                                   ,ProductName
+                                   ,UnitPrice
+                                   ,UnitsInStock
+                                FROM
+                                    products
+                                WHERE
+                                    CategoryID = ?
+                """;
+    }
+
 }
