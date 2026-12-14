@@ -1,5 +1,11 @@
 package com.pluralsight.userinterface;
 
+import com.pluralsight.NWDBDemoApp;
+import com.pluralsight.dbmanager.DatabaseQueries;
+import com.pluralsight.models.Product;
+
+import java.util.List;
+
 public class UserInterface {
 
     public UserInterface() {
@@ -22,26 +28,40 @@ public class UserInterface {
 
             int userChoice = InputToolbox.promptInt("""
                     What do you want to do?
-                    1)Display All Products
-                    2)Display All Suppliers
-                    3)Display a product by ID
-                    0)Exit the thang
+                    1) Display All Products
+                    2) Display All Customers
+                    3) Display a product by ID
+                    0) Exit the thang
                     
-                    Choice: 
-                    """, 0, 3);
+                    Choice:""", 0, 3);
             switch (userChoice) {
-//                case 1 -> displayAllProducts(connection);
-//                case 2 -> displayAllSuppliers(connection);
+                case 1:
+                    displayAllProducts();
+                    System.out.println();
+                    break;
+                case 2 -> displayAllCustomers();
 //                case 3 -> displayProductById(connection);
-                case 0 -> {
+                case 0:
                     System.out.println("Thang exited");
                     System.exit(0);
-                }
             }
 
         }
 
 
+    }
+
+    public void displayAllProducts() {
+        System.out.printf("%-4s  %-35s  %8s  %5s%n", "Id", "Name", "Price", "Stock");
+        System.out.printf("%-4s  %-35s  %8s  %5s%n", "----", "-".repeat(35), "--------", "-----");
+
+        List<Product> products = DatabaseQueries.getProducts();
+
+        products.forEach(product -> System.out.println(product));
+    }
+
+    public void displayAllCustomers() {
+        System.out.printf("%-30s  %-40s  %-15s  %-12s  %s", );
     }
 
 }

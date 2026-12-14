@@ -1,5 +1,6 @@
 package com.pluralsight.dbmanager;
 
+import com.pluralsight.models.Customer;
 import com.pluralsight.models.Product;
 
 import java.sql.Connection;
@@ -50,7 +51,7 @@ public class DatabaseQueries {
                 Connection connection = ConnectionBuilder.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql);
                 ResultSet resultSet = statement.executeQuery();
-                ) {
+        ) {
             while (resultSet.next()) {
                 products.add(new Product(
                         resultSet.getInt("ProductID"), resultSet.getString("ProductName"),
@@ -60,6 +61,38 @@ public class DatabaseQueries {
             System.out.println("Could not load products" + e.getMessage());
         }
         return products;
+    }
+
+    public static List<Customer> getCustomers() {
+        List<Customer> customers = new ArrayList<>();
+        String sql = """
+                        SELECT
+                            ContactName
+                           ,CompanyName
+                           ,City
+                           ,Country
+                           ,Phone
+                        FROM
+                            customers
+                        ORDER BY
+                            Country
+                """;
+
+        try (
+                Connection connection = ConnectionBuilder.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet resultSet = statement.executeQuery();
+        ) {
+            while (resultSet.next()) {
+                customers.add(new Customer(
+                        resultSet.getString("ContactName"), resultSet.getString("CompanyName"),
+                        resultSet.getString("City"), resultSet.getString("Country"),
+                        resultSet.getString("Phone")));
+            }
+        } catch (SQLException e) {
+            System.out.println("Could not load customers: " + e.getMessage());
+        }
+        return customers;
     }
 
 }
