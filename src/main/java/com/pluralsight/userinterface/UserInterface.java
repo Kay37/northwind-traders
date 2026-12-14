@@ -1,7 +1,7 @@
 package com.pluralsight.userinterface;
 
-import com.pluralsight.NWDBDemoApp;
 import com.pluralsight.dbmanager.DatabaseQueries;
+import com.pluralsight.models.Customer;
 import com.pluralsight.models.Product;
 
 import java.util.List;
@@ -30,17 +30,18 @@ public class UserInterface {
                     What do you want to do?
                     1) Display All Products
                     2) Display All Customers
-                    3) Display a product by ID
                     0) Exit the thang
                     
-                    Choice:""", 0, 3);
+                    Choice:""", 0, 2);
             switch (userChoice) {
                 case 1:
                     displayAllProducts();
                     System.out.println();
                     break;
-                case 2 -> displayAllCustomers();
-//                case 3 -> displayProductById(connection);
+                case 2:
+                    displayAllCustomers();
+                    System.out.println();
+                    break;
                 case 0:
                     System.out.println("Thang exited");
                     System.exit(0);
@@ -61,7 +62,11 @@ public class UserInterface {
     }
 
     public void displayAllCustomers() {
-        System.out.printf("%-30s  %-40s  %-15s  %-12s  %s", );
+        System.out.printf("%-30s  %-40s  %-15s  %-12s  %s%n", "Contact", "Company", "City", "Country", "Phone");
+        System.out.printf("%-30s  %-40s  %-15s  %-12s  %s%n", "-".repeat(30), "-".repeat(40),
+                "-".repeat(15), "-".repeat(12), "-".repeat(15));
+        List<Customer> customers = DatabaseQueries.getCustomers();
+        customers.forEach(customer -> System.out.println(customer));
     }
 
 }
