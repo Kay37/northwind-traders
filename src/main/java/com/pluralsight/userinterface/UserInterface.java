@@ -84,8 +84,12 @@ public class UserInterface {
         List<Product> products = DatabaseQueries.getProductsByCategory(categoryId);
         if (products.isEmpty()) {
             System.out.println("No products found in that category.");
+        } else {
+            System.out.printf("%-4s  %-35s  %8s  %5s%n", "Id", "Name", "Price", "Stock");
+            System.out.printf("%-4s  %-35s  %8s  %5s%n", "----", "-".repeat(35), "--------", "-----");
+            products.forEach(product -> System.out.println(product));
+            System.out.println();
         }
-        products.forEach(product -> System.out.println(product));
-        System.out.println();
+
     }
 }
