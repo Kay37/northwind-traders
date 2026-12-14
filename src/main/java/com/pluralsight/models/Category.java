@@ -6,7 +6,7 @@ public class Category {
     private String categoryName;
 
     public Category(int categoryId, String categoryName) {
-        categoryId = categoryId;
+        this.categoryId = categoryId;
         this.categoryName = categoryName;
     }
 

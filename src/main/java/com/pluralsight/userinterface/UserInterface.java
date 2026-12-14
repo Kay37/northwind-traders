@@ -31,6 +31,7 @@ public class UserInterface {
                     What do you want to do?
                     1) Display All Products
                     2) Display All Customers
+                    3) Display All Categories
                     0) Exit the thang
                     
                     Choice:""", 0, 2);
@@ -43,6 +44,8 @@ public class UserInterface {
                     displayAllCustomers();
                     System.out.println();
                     break;
+                case 3:
+                    displayAllCategories();
                 case 0:
                     System.out.println("Thang exited");
                     System.exit(0);
@@ -70,11 +73,15 @@ public class UserInterface {
         customers.forEach(customer -> System.out.println(customer));
     }
 
-    public void displayCategories() {
+    public void displayAllCategories() {
         System.out.printf("%-4s  %s%n", "Id", "Name");
         System.out.printf("%-4s  %s%n", "----", "-".repeat(15));
         List<Category> categories = DatabaseQueries.getCategories();
         categories.forEach(category -> System.out.println(category));
+
+    }
+
+    public void getProductsByCategory(int categoryID) {
 
     }
 
