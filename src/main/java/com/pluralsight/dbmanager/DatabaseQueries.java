@@ -107,6 +107,19 @@ public class DatabaseQueries {
                             ORDER BY
                                 CategoryID
                 """;
+        try (
+                Connection connection = ConnectionBuilder.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet resultSet = statement.executeQuery();
+        ) {
+            while (resultSet.next()) {
+                categories.add(new Category(
+                        resultSet.getInt("CategoryID"), resultSet.getString("CategoryName")));
+            }
+        } catch (SQLException e) {
+            System.out.println("Could not load categories: " + e.getMessage());
+        }
+        return categories;
     }
 
 }

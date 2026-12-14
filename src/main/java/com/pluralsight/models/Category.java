@@ -2,16 +2,16 @@ package com.pluralsight.models;
 
 public class Category {
 
-    private int CategoryId;
+    private int categoryId;
     private String categoryName;
 
     public Category(int categoryId, String categoryName) {
-        CategoryId = categoryId;
+        categoryId = categoryId;
         this.categoryName = categoryName;
     }
 
     public int getCategoryId() {
-        return CategoryId;
+        return categoryId;
     }
 
     public String getCategoryName() {

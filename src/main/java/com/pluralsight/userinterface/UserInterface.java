@@ -75,6 +75,7 @@ public class UserInterface {
         System.out.printf("%-4s  %s%n", "----", "-".repeat(15));
         List<Category> categories = DatabaseQueries.getCategories();
         categories.forEach(category -> System.out.println(category));
+
     }
 
 }
