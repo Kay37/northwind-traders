@@ -1,5 +1,6 @@
 package com.pluralsight.dbmanager;
 
+import com.pluralsight.models.Category;
 import com.pluralsight.models.Customer;
 import com.pluralsight.models.Product;
 
@@ -93,6 +94,19 @@ public class DatabaseQueries {
             System.out.println("Could not load customers: " + e.getMessage());
         }
         return customers;
+    }
+
+    public static List<Category> getCategories() {
+        List<Category> categories = new ArrayList<>();
+        String sql = """
+                            SELECT
+                                CategoryID
+                               ,CategoryName
+                            FROM
+                                categories
+                            ORDER BY
+                                CategoryID
+                """;
     }
 
 }

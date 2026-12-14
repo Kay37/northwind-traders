@@ -1,6 +1,7 @@
 package com.pluralsight.userinterface;
 
 import com.pluralsight.dbmanager.DatabaseQueries;
+import com.pluralsight.models.Category;
 import com.pluralsight.models.Customer;
 import com.pluralsight.models.Product;
 
@@ -67,6 +68,13 @@ public class UserInterface {
                 "-".repeat(15), "-".repeat(12), "-".repeat(15));
         List<Customer> customers = DatabaseQueries.getCustomers();
         customers.forEach(customer -> System.out.println(customer));
+    }
+
+    public void displayCategories() {
+        System.out.printf("%-4s  %s%n", "Id", "Name");
+        System.out.printf("%-4s  %s%n", "----", "-".repeat(15));
+        List<Category> categories = DatabaseQueries.getCategories();
+        categories.forEach(category -> System.out.println(category));
     }
 
 }
