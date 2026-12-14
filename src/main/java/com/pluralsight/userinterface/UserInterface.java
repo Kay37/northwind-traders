@@ -46,6 +46,7 @@ public class UserInterface {
                     break;
                 case 3:
                     displayAllCategories();
+                    System.out.println();
                     break;
                 case 0:
                     System.out.println("Thang exited");
@@ -79,6 +80,12 @@ public class UserInterface {
         System.out.printf("%-4s  %s%n", "----", "-".repeat(15));
         List<Category> categories = DatabaseQueries.getCategories();
         categories.forEach(category -> System.out.println(category));
-
+        int categoryId = InputToolbox.promptInt("Enter a category ID: ", 1);
+        List<Product> products = DatabaseQueries.getProductsByCategory(categoryId);
+        if (products.isEmpty()) {
+            System.out.println("No products found in that category.");
+        }
+        products.forEach(product -> System.out.println(product));
+        System.out.println();
     }
 }

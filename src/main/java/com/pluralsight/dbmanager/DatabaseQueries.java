@@ -135,6 +135,22 @@ public class DatabaseQueries {
                                 WHERE
                                     CategoryID = ?
                 """;
+        try (
+                Connection connection = ConnectionBuilder.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+        ) {
+            statement.setInt(1, categoryID);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    productsByCategory.add(new Product(
+                            resultSet.getInt("ProductID"), resultSet.getString("ProductName"),
+                            resultSet.getBigDecimal("UnitPrice"), resultSet.getInt("UnitsInStock")));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Could not load products: " + e.getMessage());
+        }
+        return productsByCategory;
     }
 
 }
